@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARKET PRO | Online Supermarket</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">MARKET<span>PRO</span></div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Mahsulot qidirish...">
+        <button onclick="searchProducts()">🔍</button>
+    </div>
+
+    <button class="cart-button" onclick="toggleCart()">
+        🛒 Savat <span id="cartCount">0</span>
+    </button>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">ONLINE SUPERMARKET</span>
+        <h1>Har kuni yangi<br><span>mahsulotlar!</span></h1>
+        <p>Sifatli mahsulotlar, qulay narxlar va tezkor xarid.</p>
+        <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            Xarid qilish →
+        </button>
+    </div>
+    <div class="hero-emoji">🛍️</div>
+</section>
+
+<main class="container">
+    <div class="section-heading">
+        <div>
+            <p class="subtitle">BIZNING KATALOG</p>
+            <h2>Mahsulotlar</h2>
+        </div>
+        <select id="sortSelect" onchange="sortProducts()">
+            <option value="default">Saralash</option>
+            <option value="cheap">Arzonidan</option>
+            <option value="expensive">Qimmatidan</option>
+        </select>
+    </div>
+
+    <div class="categories" id="categories">
+        <button class="active" onclick="filterCategory('Barchasi', this)">Barchasi</button>
+        <button onclick="filterCategory('Mevalar', this)">🍎 Mevalar</button>
+        <button onclick="filterCategory('Sabzavotlar', this)">🥕 Sabzavotlar</button>
+        <button onclick="filterCategory('Ichimliklar', this)">🥤 Ichimliklar</button>
+        <button onclick="filterCategory('Shirinliklar', this)">🍫 Shirinliklar</button>
+        <button onclick="filterCategory('Sut mahsulotlari', this)">🥛 Sut mahsulotlari</button>
+    </div>
+
+    <div class="products" id="products"></div>
+</main>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+        <h2>🛒 Savatingiz</h2>
+        <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+        Savatingiz hozircha bo‘sh.
+    </div>
+
+    <div class="cart-footer">
+        <div class="total">
+            <span>Jami:</span>
+            <strong id="totalPrice">0 so'm</strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Buyurtma berish →</button>
+    </div>
+</aside>
+
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <button class="close-btn modal-close" onclick="closeModal()">✕</button>
+        <h2>Buyurtma berish</h2>
+        <p>Ma'lumotlaringizni kiriting.</p>
+
+        <form id="orderForm">
+            <input id="customerName" placeholder="Ismingiz" required>
+            <input id="customerPhone" type="tel" placeholder="Telefon raqamingiz" required>
+            <input id="customerAddress" placeholder="Manzilingiz" required>
+            <button type="submit" class="checkout-btn">Buyurtmani tasdiqlash</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <div class="logo">MARKET<span>PRO</span></div>
+    <p>Sifatli xarid — biz bilan oson!</p>
+    <small>© 2026 MARKET PRO. Barcha huquqlar himoyalangan.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
